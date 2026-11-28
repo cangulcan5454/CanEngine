@@ -9,7 +9,7 @@ namespace CanEngine{
         public:
         Renderer();
         bool Initialize();
-        void Render();
+        void Render(float x,float y, float z, float w);
         void Shutdown();
         private:
             bool initialized = false;

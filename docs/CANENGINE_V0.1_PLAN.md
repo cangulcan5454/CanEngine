@@ -110,7 +110,7 @@ If NO: do not expand the scope.
 - [x] Day 27 — Shader class
 - [x] Day 28 — Shader error handling
 - [x] Day 29 — Uniforms
-- [ ] Day 30 — Colored object demo
+- [x] Day 30 — Colored object demo
 
 ### Week 7 — Textures
 

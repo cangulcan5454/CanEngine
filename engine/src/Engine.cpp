@@ -48,7 +48,7 @@ namespace CanEngine
             if (onUpdate){
             onUpdate(deltaTime);}
             glClear(GL_COLOR_BUFFER_BIT);
-            renderer.Render();
+            renderer.Render(0.5f, 0.5f, 1.0f, 1.0f);
             glfwSwapBuffers(window.GetNativeWindow());
 
         }
@@ -80,6 +80,8 @@ namespace CanEngine
             glfwTerminate();
             return false;
         }
+        glEnable(GL_BLEND);
+        glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
         int height = window.GetHeight();
         int width = window.GetWidth();
         glfwGetFramebufferSize(
