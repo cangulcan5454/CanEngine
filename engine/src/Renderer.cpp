@@ -28,6 +28,7 @@ namespace CanEngine{
 
     void Renderer::Render(){
             shader.Use();
+            shader.SetUniform4f("uColor", 1.0f, 0.0f, 0.0f, 1.0f);
             vertexArray.Bind();
             glDrawElements(
                 GL_TRIANGLES,

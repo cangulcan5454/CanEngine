@@ -12,6 +12,17 @@ namespace CanEngine{
     {
     }
 
+    void Shader::SetUniform4f(const std::string& name, float x, float y, float z, float w){
+        int location =glGetUniformLocation(shaderProgram, name.c_str());
+        if(location == -1)
+        {
+            Log::Warning("uniform location could not find");
+            return;
+        }
+        
+        glUniform4f(location, x, y, z, w);
+    }
+
     bool Shader::Initialize(){
 
         if (initialized)
@@ -152,5 +163,7 @@ namespace CanEngine{
 
        return initialized && shaderProgram != 0;
     }
+
+
         
 }
