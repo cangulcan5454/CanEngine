@@ -23,7 +23,7 @@ The engine will be developed while learning the required C++ concepts directly t
 - [x] Vertex Buffer
 - [x] Index Buffer
 - [x] Vertex Array
-- [ ] Shader
+- [x] Shader
 - [ ] Texture
 - [ ] Transform
 - [ ] Camera
@@ -108,7 +108,7 @@ If NO: do not expand the scope.
 
 - [x] Day 26 — GLSL
 - [x] Day 27 — Shader class
-- [ ] Day 28 — Shader error handling
+- [x] Day 28 — Shader error handling
 - [ ] Day 29 — Uniforms
 - [ ] Day 30 — Colored object demo
 

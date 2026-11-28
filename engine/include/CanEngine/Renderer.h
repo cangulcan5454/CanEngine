@@ -12,6 +12,7 @@ namespace CanEngine{
         void Render();
         void Shutdown();
         private:
+            bool initialized = false;
             struct Vertex
             {
                 float position[3];

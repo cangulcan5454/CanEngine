@@ -13,6 +13,10 @@ namespace CanEngine{
     }
 
     bool Renderer::Initialize(){
+        if (initialized)
+        {
+            return false;
+        }
         vertexArray.SetAttribute(0, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, position));
         if (!shader.Initialize())
         {

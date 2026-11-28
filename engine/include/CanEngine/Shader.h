@@ -8,8 +8,10 @@ namespace CanEngine{
         bool Initialize();
         void Use();
         void Shutdown();
+        bool IsValid() const;
         private:
         unsigned int shaderProgram = 0;
+        bool initialized = false;
 
         std::string vertexPath;
         std::string fragmentPath;

@@ -1,6 +1,7 @@
 #include <CanEngine/Shader.h>
 #include <CanEngine/Log.h>
 #include <glad/gl.h>
+#include <vector>
 #include <fstream>
 #include <sstream>
 
@@ -12,6 +13,12 @@ namespace CanEngine{
     }
 
     bool Shader::Initialize(){
+
+        if (initialized)
+        {
+            return false;
+        }
+
         std::ifstream vertexFile(vertexPath);
         if (!vertexFile.is_open())
         {
@@ -36,65 +43,83 @@ namespace CanEngine{
 
         unsigned int vertexShader;
         vertexShader = glCreateShader(GL_VERTEX_SHADER);
+        if (vertexShader == 0) {
+            return false;
+        }
         glShaderSource(vertexShader, 1, &vertexShaderSource, nullptr);
         glCompileShader(vertexShader);
         int success;
         glGetShaderiv(vertexShader, GL_COMPILE_STATUS, &success);
         if (success == GL_FALSE)
         {
-            char infoLog[512];
-
+            int logLength = 0;
+            glGetShaderiv(vertexShader, GL_INFO_LOG_LENGTH, &logLength);
+            std::vector<char> infoLog(logLength);
+            
             glGetShaderInfoLog(
                 vertexShader,
-                512,
+                logLength,
                 nullptr,
-                infoLog
+                infoLog.data()
             );
 
-            Log::Error(infoLog);
+            Log::Error(infoLog.data());
             glDeleteShader(vertexShader);
             return false;
         }
 
         unsigned int fragmentShader;
         fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
+        if (fragmentShader == 0) {
+            glDeleteShader(vertexShader);
+            return false;
+        }
         glShaderSource(fragmentShader, 1, &fragmentShaderSource, nullptr);
         glCompileShader(fragmentShader);
         glGetShaderiv(fragmentShader, GL_COMPILE_STATUS, &success);
         if (success == GL_FALSE)
         {
-            char infoLog[512];
+            int logLength = 0;
+            glGetShaderiv(fragmentShader, GL_INFO_LOG_LENGTH, &logLength);
+            std::vector<char> infoLog(logLength);
 
             glGetShaderInfoLog(
                 fragmentShader,
-                512,
+                logLength,
                 nullptr,
-                infoLog
+                infoLog.data()
             );
 
-            Log::Error(infoLog);
+            Log::Error(infoLog.data());
             glDeleteShader(vertexShader);
             glDeleteShader(fragmentShader);
             return false;
         }
 
         shaderProgram = glCreateProgram();
+        if (shaderProgram == 0) {
+            glDeleteShader(vertexShader);
+            glDeleteShader(fragmentShader);
+            return false;
+        }
         glAttachShader(shaderProgram, vertexShader);
         glAttachShader(shaderProgram, fragmentShader);
         glLinkProgram(shaderProgram);
         glGetProgramiv(shaderProgram, GL_LINK_STATUS, &success);
         if (success == GL_FALSE)
         {
-            char infoLog[512];
+            int logLength = 0;
+            glGetProgramiv(shaderProgram, GL_INFO_LOG_LENGTH, &logLength);
+            std::vector<char> infoLog(logLength);
 
             glGetProgramInfoLog(
                 shaderProgram,
-                512,
+                logLength,
                 nullptr,
-                infoLog
+                infoLog.data()
             );
 
-            Log::Error(infoLog);
+            Log::Error(infoLog.data());
             glDeleteShader(vertexShader);
             glDeleteShader(fragmentShader);
             glDeleteProgram(shaderProgram);
@@ -105,17 +130,27 @@ namespace CanEngine{
         glDeleteShader(vertexShader);
         glDeleteShader(fragmentShader);
     
+        initialized = true;
 
         return true;
     }
 
     void Shader::Use(){
+        if (IsValid())
+        {
         glUseProgram(shaderProgram);
+        }
     }
 
     void Shader::Shutdown(){
         glDeleteProgram(shaderProgram);
         shaderProgram = 0;
+        initialized = false;
+    }
+
+    bool Shader::IsValid() const{
+
+       return initialized && shaderProgram != 0;
     }
         
 }
