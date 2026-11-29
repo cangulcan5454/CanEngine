@@ -48,7 +48,7 @@ namespace CanEngine
             if (onUpdate){
             onUpdate(deltaTime);}
             glClear(GL_COLOR_BUFFER_BIT);
-            renderer.Render(0.5f, 0.5f, 1.0f, 1.0f);
+            renderer.Render(1.0f, 1.0f, 1.0f, 1.0f);
             glfwSwapBuffers(window.GetNativeWindow());
 
         }

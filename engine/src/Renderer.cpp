@@ -18,11 +18,13 @@ namespace CanEngine{
             return false;
         }
         vertexArray.SetAttribute(0, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, position));
+        vertexArray.SetAttribute(1, 2, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, texCoord));
         if (!shader.Initialize())
         {
             return false;
         }
 
+        initialized = true;
         return true;
     }
 
@@ -38,6 +40,7 @@ namespace CanEngine{
             );
     }
     void Renderer::Shutdown(){
+        initialized = false;
         shader.Shutdown();
     }
 }
