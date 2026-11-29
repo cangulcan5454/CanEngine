@@ -11,6 +11,7 @@ add_library(CanEngine STATIC
     src/IndexBuffer.cpp
     src/Renderer.cpp
     src/Shader.cpp
+    src/Image.cpp
     include/CanEngine/Engine.h
     include/CanEngine/Application.h
     include/CanEngine/Log.h
@@ -21,6 +22,7 @@ add_library(CanEngine STATIC
     include/CanEngine/IndexBuffer.h
     include/CanEngine/Renderer.h
     include/CanEngine/Shader.h
+    include/CanEngine/Image.h
 )
 
 target_sources(CanEngine PRIVATE
@@ -38,4 +40,5 @@ target_include_directories(CanEngine
     PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}/include
         ${CMAKE_CURRENT_SOURCE_DIR}/third_party/glad/include
+        ${CMAKE_CURRENT_SOURCE_DIR}/third_party/stb_image
 )
