@@ -12,6 +12,7 @@ add_library(CanEngine STATIC
     src/Renderer.cpp
     src/Shader.cpp
     src/Image.cpp
+    src/Texture.cpp
     include/CanEngine/Engine.h
     include/CanEngine/Application.h
     include/CanEngine/Log.h
@@ -23,6 +24,7 @@ add_library(CanEngine STATIC
     include/CanEngine/Renderer.h
     include/CanEngine/Shader.h
     include/CanEngine/Image.h
+    include/CanEngine/Texture.h
 )
 
 target_sources(CanEngine PRIVATE

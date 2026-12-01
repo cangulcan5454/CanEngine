@@ -6,45 +6,47 @@
 
 namespace CanEngine
 {
-   void Application::Start()
+   bool Application::Start()
    {
+        if (!engine.Initialize())
+        {
+            Log::Error("Engine initialization failed!");
+            return false;
+        }
         Log::Info("Application started");
+        return true;
    }
 
    void Application::Run()
-{
-    if (!engine.Initialize())
-{
-    Log::Error("Engine initialization failed!");
-    return;
-}
-    engine.Run(
-        [&](float deltaTime)
-        {
-            if (engine.IsKeyPressed(GLFW_KEY_W))
+   {
+        engine.Run(
+            [&](float deltaTime)
             {
-                Log::Info("W key is pressed!");
-            }
+                if (engine.IsKeyPressed(GLFW_KEY_W))
+                {
+                    Log::Info("W key is pressed!");
+                }
 
-            if (engine.IsKeyJustPressed(GLFW_KEY_E))
-            {
-                Log::Info("E key is just pressed!");
-            }
+                if (engine.IsKeyJustPressed(GLFW_KEY_E))
+                {
+                    Log::Info("E key is just pressed!");
+                }
 
-            double mouseX;
-            double mouseY;
+                double mouseX;
+                double mouseY;
+                
+                engine.GetMousePosition(mouseX,mouseY);
+
+                if(engine.IsMouseButtonPressed(GLFW_MOUSE_BUTTON_LEFT))
+                {
+                    Log::Info("Left click is pressed");
+                    Log::Info("mouseX = " + std::to_string(mouseX) + "mouseY = " + std::to_string(mouseY));
+                }
             
-            engine.GetMousePosition(mouseX,mouseY);
+            });
+    }
 
-            if(engine.IsMouseButtonPressed(GLFW_MOUSE_BUTTON_LEFT))
-            {
-                Log::Info("Left click is pressed");
-                Log::Info("mouseX = " + std::to_string(mouseX) + "mouseY = " + std::to_string(mouseY));
-            }
-         
-        }
-    );
-
-    engine.Shutdown();
-}
+    void Application::Shutdown(){
+         engine.Shutdown();
+    }
 }

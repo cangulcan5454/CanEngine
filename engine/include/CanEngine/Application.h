@@ -6,9 +6,9 @@ namespace CanEngine
     class Application
     {
     public:
-        void Start();
+        bool Start();
         void Run();
-        
+        void Shutdown();
     private:
         Engine engine;
 

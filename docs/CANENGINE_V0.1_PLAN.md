@@ -116,7 +116,7 @@ If NO: do not expand the scope.
 
 - [x] Day 31 — Texture concepts
 - [x] Day 32 — Image loading
-- [ ] Day 33 — Texture class
+- [x] Day 33 — Texture class
 - [ ] Day 34 — Textured quad
 - [ ] Day 35 — Multiple textures
 
