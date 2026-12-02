@@ -39,7 +39,7 @@ int main()
 
         image.UnLoad();
 
-        application.Run();
+        application.Run(texture);
 
     }
 

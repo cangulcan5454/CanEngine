@@ -117,7 +117,7 @@ If NO: do not expand the scope.
 - [x] Day 31 — Texture concepts
 - [x] Day 32 — Image loading
 - [x] Day 33 — Texture class
-- [ ] Day 34 — Textured quad
+- [x] Day 34 — Textured quad
 - [ ] Day 35 — Multiple textures
 
 ### Week 8 — Transform & Camera

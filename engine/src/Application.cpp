@@ -17,7 +17,7 @@ namespace CanEngine
         return true;
    }
 
-   void Application::Run()
+   void Application::Run(Texture& texture)
    {
         engine.Run(
             [&](float deltaTime)
@@ -43,7 +43,7 @@ namespace CanEngine
                     Log::Info("mouseX = " + std::to_string(mouseX) + "mouseY = " + std::to_string(mouseY));
                 }
             
-            });
+            }, texture);
     }
 
     void Application::Shutdown(){

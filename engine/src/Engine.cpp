@@ -12,7 +12,7 @@ namespace CanEngine
     }
 
 
-    void Engine::Run(std::function<void(float)> onUpdate)
+    void Engine::Run(std::function<void(float)> onUpdate, Texture& texture)
     {
 
         if (!initialized)
@@ -48,6 +48,7 @@ namespace CanEngine
             if (onUpdate){
             onUpdate(deltaTime);}
             glClear(GL_COLOR_BUFFER_BIT);
+            renderer.SetTexture(texture);
             renderer.Render(1.0f, 1.0f, 1.0f, 1.0f);
             glfwSwapBuffers(window.GetNativeWindow());
 

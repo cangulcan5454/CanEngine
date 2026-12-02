@@ -1,5 +1,6 @@
 #pragma once
 #include <CanEngine/Engine.h>
+#include <CanEngine/Texture.h>
 
 namespace CanEngine
 {
@@ -7,7 +8,7 @@ namespace CanEngine
     {
     public:
         bool Start();
-        void Run();
+        void Run(Texture& texture);
         void Shutdown();
     private:
         Engine engine;

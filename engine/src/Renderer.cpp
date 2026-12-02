@@ -30,7 +30,14 @@ namespace CanEngine{
 
     void Renderer::Render(float x, float y, float z, float w){
             shader.Use();
-            shader.SetUniform4f("uColor", x, y, z, w);
+            //shader.SetUniform4f("uColor", x, y, z, w);
+            glActiveTexture(GL_TEXTURE0);
+            if(texture == nullptr)
+            {
+                return;
+            }
+            texture->Bind();
+            shader.SetUniform1i("uTexture", 0);
             vertexArray.Bind();
             glDrawElements(
                 GL_TRIANGLES,
@@ -39,6 +46,11 @@ namespace CanEngine{
                 nullptr
             );
     }
+
+    void Renderer::SetTexture(Texture& texture){
+        this->texture = &texture;
+    }
+
     void Renderer::Shutdown(){
         initialized = false;
         shader.Shutdown();
