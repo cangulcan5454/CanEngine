@@ -8,7 +8,7 @@ namespace CanEngine
     {
     public:
         bool Start();
-        void Run(Texture& texture);
+        void Run(Texture& textureA, Texture& textureB);
         void Shutdown();
     private:
         Engine engine;

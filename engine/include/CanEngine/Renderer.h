@@ -11,11 +11,11 @@ namespace CanEngine{
         Renderer();
         bool Initialize();
         void Render(float x,float y, float z, float w);
-        void SetTexture(Texture& texture);
+        void SetTexture(unsigned int slot, Texture& texture);
         void Shutdown();
         private:
             bool initialized = false;
-            Texture* texture = nullptr;
+            Texture* texture[2] = {nullptr, nullptr};
             struct Vertex
             {
                 float position[3];

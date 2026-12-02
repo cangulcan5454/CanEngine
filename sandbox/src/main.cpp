@@ -14,22 +14,24 @@ int main()
     }
 
     {
-        CanEngine::Image image;
+        CanEngine::Image imageA;
+        CanEngine::Image imageB;
 
-        if (!image.Load("assets/images/test.png"))
+        if (!imageA.Load("assets/images/test.png") || !imageB.Load("assets/images/test2.png"))
         {
             CanEngine::Log::Error("Image cannot be loaded");
             application.Shutdown();
             return -1;
         }
 
-        CanEngine::Texture texture;
+        CanEngine::Texture textureA;
+        CanEngine::Texture textureB;
 
-        if (!texture.Initialize(
-            image.GetData(),
-            image.GetWidth(),
-            image.GetHeight(),
-            image.GetChannels()
+        if (!textureA.Initialize(
+            imageA.GetData(),
+            imageA.GetWidth(),
+            imageA.GetHeight(),
+            imageA.GetChannels()
         ))
         {
             CanEngine::Log::Error("Texture cannot be initialized");
@@ -37,9 +39,22 @@ int main()
             return -1;
         }
 
-        image.UnLoad();
+        if (!textureB.Initialize(
+            imageB.GetData(),
+            imageB.GetWidth(),
+            imageB.GetHeight(),
+            imageB.GetChannels()
+        ))
+        {
+            CanEngine::Log::Error("Texture cannot be initialized");
+            application.Shutdown();
+            return -1;
+        }
 
-        application.Run(texture);
+        imageA.UnLoad();
+        imageB.UnLoad();
+
+        application.Run(textureA,textureB);
 
     }
 

@@ -12,7 +12,7 @@ namespace CanEngine
     }
 
 
-    void Engine::Run(std::function<void(float)> onUpdate, Texture& texture)
+    void Engine::Run(std::function<void(float)> onUpdate, Texture& textureA, Texture& textureB)
     {
 
         if (!initialized)
@@ -33,6 +33,8 @@ namespace CanEngine
             renderer.Shutdown();
             return;
         }
+        renderer.SetTexture(0, textureA);
+        renderer.SetTexture(1, textureB);
 
         while (!window.ShouldClose())
         {
@@ -48,7 +50,6 @@ namespace CanEngine
             if (onUpdate){
             onUpdate(deltaTime);}
             glClear(GL_COLOR_BUFFER_BIT);
-            renderer.SetTexture(texture);
             renderer.Render(1.0f, 1.0f, 1.0f, 1.0f);
             glfwSwapBuffers(window.GetNativeWindow());
 

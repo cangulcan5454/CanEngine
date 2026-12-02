@@ -1,4 +1,5 @@
 #include <CanEngine/Renderer.h>
+#include <CanEngine/Log.h>
 #include <glad/gl.h>
 #include <cstddef>
 
@@ -29,26 +30,33 @@ namespace CanEngine{
     }
 
     void Renderer::Render(float x, float y, float z, float w){
-            shader.Use();
-            //shader.SetUniform4f("uColor", x, y, z, w);
-            glActiveTexture(GL_TEXTURE0);
-            if(texture == nullptr)
-            {
-                return;
-            }
-            texture->Bind();
-            shader.SetUniform1i("uTexture", 0);
-            vertexArray.Bind();
-            glDrawElements(
-                GL_TRIANGLES,
-                indexBuffer.GetCount(),
-                GL_UNSIGNED_INT,
-                nullptr
-            );
+        if (texture[0] == nullptr || texture[1] == nullptr)
+        {
+            return;
+        }
+        shader.Use();
+        //shader.SetUniform4f("uColor", x, y, z, w);
+        texture[0]->Bind(0);
+        texture[1]->Bind(1);
+
+        shader.SetUniform1i("uTexture0", 0);
+        shader.SetUniform1i("uTexture1", 1);
+        vertexArray.Bind();
+        glDrawElements(
+            GL_TRIANGLES,
+            indexBuffer.GetCount(),
+            GL_UNSIGNED_INT,
+            nullptr
+        );
     }
 
-    void Renderer::SetTexture(Texture& texture){
-        this->texture = &texture;
+    void Renderer::SetTexture(unsigned int slot, Texture& texture){
+        if (slot >= 2)
+        {
+            Log::Warning("Invalid texture slot");
+            return;
+        }
+        this->texture[slot] = &texture;
     }
 
     void Renderer::Shutdown(){

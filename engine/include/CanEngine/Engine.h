@@ -11,7 +11,7 @@ namespace CanEngine
     public:
         Engine();
         bool Initialize();
-        void Run(std::function<void(float)> onUpdate, Texture& texture);
+        void Run(std::function<void(float)> onUpdate, Texture& textureA, Texture& textureB);
         void Shutdown();
         bool IsKeyPressed(int key) const;
         bool IsKeyJustPressed(int key);

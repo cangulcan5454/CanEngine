@@ -8,7 +8,7 @@ namespace CanEngine{
         Texture(const Texture&) = delete;  
         Texture& operator=(const Texture&) = delete;
         bool Initialize(const unsigned char* data, int width, int height, int channels);
-        void Bind();
+        void Bind(unsigned int slot);
         void UnBind();
         private:
         unsigned int textureID = 0;

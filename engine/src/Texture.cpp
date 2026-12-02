@@ -26,7 +26,7 @@ namespace CanEngine{
         }
 
         glGenTextures(1, &textureID);
-        Bind();
+        Bind(0);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
@@ -46,7 +46,8 @@ namespace CanEngine{
         return true;
     }
 
-    void Texture::Bind(){
+    void Texture::Bind(unsigned int slot){
+        glActiveTexture(GL_TEXTURE0 + slot);
         glBindTexture(GL_TEXTURE_2D, textureID);
     }
     
