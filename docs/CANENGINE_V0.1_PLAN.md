@@ -24,7 +24,7 @@ The engine will be developed while learning the required C++ concepts directly t
 - [x] Index Buffer
 - [x] Vertex Array
 - [x] Shader
-- [ ] Texture
+- [x] Texture
 - [ ] Transform
 - [ ] Camera
 - [ ] FPS / Frame Time
@@ -122,8 +122,8 @@ If NO: do not expand the scope.
 
 ### Week 8 — Transform & Camera
 
-- [ ] Day 36 — Vector/Matrix fundamentals
-- [ ] Day 37 — GLM
+- [x] Day 36 — Vector/Matrix fundamentals
+- [x] Day 37 — GLM
 - [ ] Day 38 — Transform
 - [ ] Day 39 — Model Matrix
 - [ ] Day 40 — Camera
