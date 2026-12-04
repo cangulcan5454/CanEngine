@@ -124,7 +124,7 @@ If NO: do not expand the scope.
 
 - [x] Day 36 — Vector/Matrix fundamentals
 - [x] Day 37 — GLM
-- [ ] Day 38 — Transform
+- [x] Day 38 — Transform
 - [ ] Day 39 — Model Matrix
 - [ ] Day 40 — Camera
 

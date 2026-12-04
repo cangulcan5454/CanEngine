@@ -1,6 +1,7 @@
 #include <CanEngine/Engine.h>
 #include <CanEngine/Log.h>
 #include <CanEngine/Renderer.h>
+#include <CanEngine/Transform.h>
 #include <glad/gl.h>
 #include <chrono>
 #include <GLM/ext.hpp>
@@ -28,6 +29,7 @@ namespace CanEngine
         glClearColor(0.2f,0.2f,1.0f,1.0f);
 
         Renderer renderer;
+        Transform transform;
 
         if (!renderer.Initialize())
         {
@@ -37,7 +39,7 @@ namespace CanEngine
         renderer.SetTexture(0, textureA);
         renderer.SetTexture(1, textureB);
 
-        glm::mat4 model(1.0f);
+        transform.SetScale(glm::vec3(2.0f, 1.0f, 1.0f));
 
         while (!window.ShouldClose())
         {
@@ -53,8 +55,7 @@ namespace CanEngine
             if (onUpdate){
             onUpdate(deltaTime);}
             glClear(GL_COLOR_BUFFER_BIT);
-            model = glm::scale(model, glm::vec3(1.0f, 1.0f, 1.0f));
-            renderer.Render(model);
+            renderer.Render(transform.GetModelMatrix());
             glfwSwapBuffers(window.GetNativeWindow());
 
         }
