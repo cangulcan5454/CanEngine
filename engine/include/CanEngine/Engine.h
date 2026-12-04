@@ -3,6 +3,7 @@
 #include <CanEngine/Window.h>
 #include <CanEngine/Input.h>
 #include <CanEngine/Texture.h>
+#include <GLM/glm.hpp>
 
 namespace CanEngine
 {

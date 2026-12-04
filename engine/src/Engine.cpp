@@ -3,6 +3,7 @@
 #include <CanEngine/Renderer.h>
 #include <glad/gl.h>
 #include <chrono>
+#include <GLM/ext.hpp>
 
 namespace CanEngine
 {
@@ -36,6 +37,8 @@ namespace CanEngine
         renderer.SetTexture(0, textureA);
         renderer.SetTexture(1, textureB);
 
+        glm::mat4 model(1.0f);
+
         while (!window.ShouldClose())
         {
             window.PollEvents();    
@@ -50,7 +53,8 @@ namespace CanEngine
             if (onUpdate){
             onUpdate(deltaTime);}
             glClear(GL_COLOR_BUFFER_BIT);
-            renderer.Render(1.0f, 1.0f, 1.0f, 1.0f);
+            model = glm::scale(model, glm::vec3(1.0f, 1.0f, 1.0f));
+            renderer.Render(model);
             glfwSwapBuffers(window.GetNativeWindow());
 
         }

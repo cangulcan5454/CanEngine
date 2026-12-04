@@ -29,18 +29,20 @@ namespace CanEngine{
         return true;
     }
 
-    void Renderer::Render(float x, float y, float z, float w){
+    void Renderer::Render(const glm::mat4& model){
         if (texture[0] == nullptr || texture[1] == nullptr)
         {
             return;
         }
         shader.Use();
         //shader.SetUniform4f("uColor", x, y, z, w);
+        shader.SetUniformMat4("uModel", model);
         texture[0]->Bind(0);
         texture[1]->Bind(1);
 
         shader.SetUniform1i("uTexture0", 0);
         shader.SetUniform1i("uTexture1", 1);
+
         vertexArray.Bind();
         glDrawElements(
             GL_TRIANGLES,

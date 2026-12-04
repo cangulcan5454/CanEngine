@@ -1,4 +1,4 @@
-
+#include <GLM/ext.hpp>
 #include <CanEngine/Application.h>
 #include <CanEngine/Image.h>
 #include <CanEngine/Texture.h>
@@ -57,6 +57,18 @@ int main()
         application.Run(textureA,textureB);
 
     }
+    
+    glm::mat4 model(1.0f);
+    model = glm::translate(model, glm::vec3(3.0f, 0.0f, 0.0f));
+    model = glm::rotate(
+        model,
+        glm::radians(90.0f),
+        glm::vec3(0.0f, 0.0f, 1.0f)
+    );
+    model = glm::scale(model, glm::vec3(2.0f, 2.0f, 1.0f));
+    glm::vec4 position(1.0f, 0.0f, 0.0f, 1.0f);
+    glm::vec4 result = model * position;
+    CanEngine::Log::Info(std::to_string(result.x)+ std::to_string(result.y) +" "+ std::to_string(result.z));
 
     application.Shutdown();
 

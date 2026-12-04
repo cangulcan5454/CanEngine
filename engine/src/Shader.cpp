@@ -1,6 +1,7 @@
 #include <CanEngine/Shader.h>
 #include <CanEngine/Log.h>
 #include <glad/gl.h>
+#include <glm/gtc/type_ptr.hpp>
 #include <vector>
 #include <fstream>
 #include <sstream>
@@ -32,6 +33,22 @@ namespace CanEngine{
         }
         
         glUniform1i(location, value);
+    }
+
+    void Shader::SetUniformMat4(const std::string& name, const glm::mat4& model){
+        int location = glGetUniformLocation(shaderProgram, name.c_str());
+        if(location == -1)
+        {
+            Log::Warning("uniform location could not find");
+            return;
+        }
+
+        glUniformMatrix4fv(
+            location,
+            1,
+            GL_FALSE,
+            glm::value_ptr(model)
+        );
     }
 
     bool Shader::Initialize(){

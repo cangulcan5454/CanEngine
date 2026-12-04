@@ -4,13 +4,14 @@
 #include <CanEngine/IndexBuffer.h>
 #include <CanEngine/Shader.h>
 #include <CanEngine/Texture.h>
+#include <glm/glm.hpp>
 
 namespace CanEngine{
     class Renderer{
         public:
         Renderer();
         bool Initialize();
-        void Render(float x,float y, float z, float w);
+        void Render(const glm::mat4& model);
         void SetTexture(unsigned int slot, Texture& texture);
         void Shutdown();
         private:

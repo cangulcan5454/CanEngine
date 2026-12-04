@@ -1,4 +1,5 @@
 find_package(glfw3 3.5 CONFIG REQUIRED)
+find_package(glm CONFIG REQUIRED)
 
 add_library(CanEngine STATIC
     src/Engine.cpp
@@ -34,6 +35,7 @@ target_sources(CanEngine PRIVATE
 target_link_libraries(CanEngine
     PUBLIC
         glfw
+        glm::glm
 )
 
 target_compile_features(CanEngine PUBLIC cxx_std_20)
