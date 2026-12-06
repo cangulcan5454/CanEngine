@@ -3,6 +3,7 @@
 #include <CanEngine/Window.h>
 #include <CanEngine/Input.h>
 #include <CanEngine/Texture.h>
+#include <CanEngine/Transform.h>
 #include <GLM/glm.hpp>
 
 namespace CanEngine
@@ -12,7 +13,7 @@ namespace CanEngine
     public:
         Engine();
         bool Initialize();
-        void Run(std::function<void(float)> onUpdate, Texture& textureA, Texture& textureB);
+        void Run(std::function<void(float)> onUpdate, Texture& textureA, Texture& textureB, Transform& transform);
         void Shutdown();
         bool IsKeyPressed(int key) const;
         bool IsKeyJustPressed(int key);

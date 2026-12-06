@@ -25,7 +25,7 @@ The engine will be developed while learning the required C++ concepts directly t
 - [x] Vertex Array
 - [x] Shader
 - [x] Texture
-- [ ] Transform
+- [x] Transform
 - [ ] Camera
 - [ ] FPS / Frame Time
 - [ ] Demo Scene
@@ -125,7 +125,7 @@ If NO: do not expand the scope.
 - [x] Day 36 — Vector/Matrix fundamentals
 - [x] Day 37 — GLM
 - [x] Day 38 — Transform
-- [ ] Day 39 — Model Matrix
+- [x] Day 39 — Model Matrix
 - [ ] Day 40 — Camera
 
 ### Week 9 — v0.1 Completion

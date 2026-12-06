@@ -1,6 +1,7 @@
 #include <CanEngine/Application.h>
 #include <CanEngine/Log.h>
 #include <GLFW/glfw3.h>
+#include <glm/glm.hpp>
 #include <string>
 
 
@@ -17,7 +18,7 @@ namespace CanEngine
         return true;
    }
 
-   void Application::Run(Texture& textureA, Texture& textureB)
+   void Application::Run(Texture& textureA, Texture& textureB, Transform& transform)
    {
         engine.Run(
             [&](float deltaTime)
@@ -42,8 +43,13 @@ namespace CanEngine
                     Log::Info("Left click is pressed");
                     Log::Info("mouseX = " + std::to_string(mouseX) + "mouseY = " + std::to_string(mouseY));
                 }
+                glm::vec3 rotation = transform.GetRotation();
+
+                rotation.z += 90.0f * deltaTime;
+
+                transform.SetRotation(rotation);
             
-            }, textureA, textureB);
+            }, textureA, textureB, transform);
     }
 
     void Application::Shutdown(){
