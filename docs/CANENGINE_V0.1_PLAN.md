@@ -126,11 +126,11 @@ If NO: do not expand the scope.
 - [x] Day 37 — GLM
 - [x] Day 38 — Transform
 - [x] Day 39 — Model Matrix
-- [ ] Day 40 — Camera
+- [x] Day 40 — Camera
 
 ### Week 9 — v0.1 Completion
 
-- [ ] Day 41 — View/Projection
+- [x] Day 41 — View/Projection
 - [ ] Day 42 — Delta-time camera movement
 - [ ] Day 43 — Demo scene
 - [ ] Day 44 — FPS / Frame Time

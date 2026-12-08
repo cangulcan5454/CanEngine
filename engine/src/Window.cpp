@@ -17,6 +17,7 @@ namespace CanEngine {
 
         glfwSetWindowUserPointer(tmpwindow, this);
         glfwSetWindowSizeCallback(tmpwindow, WindowSizeCallback);
+        glfwSetFramebufferSizeCallback(tmpwindow, FramebufferSizeCallback);
         glfwSetWindowCloseCallback(tmpwindow, WindowCloseCallback);
         
         this->width = width;
@@ -95,5 +96,31 @@ namespace CanEngine {
         }
 
         Log::Info("Window close requested.");
+    }
+
+    void Window::FramebufferSizeCallback(
+        GLFWwindow* nativeWindow,
+        int width,
+        int height
+    )
+    {
+        Window* self = static_cast<Window*>(
+            glfwGetWindowUserPointer(nativeWindow)
+        );
+
+        if (self == nullptr)
+        {
+            return;
+        }
+
+        if (self->resizeCallback)
+        {
+            self->resizeCallback(width, height);
+        }
+    }
+
+    void Window::SetResizeCallback(ResizeCallback callback)
+    {
+        resizeCallback = callback;
     }
 }

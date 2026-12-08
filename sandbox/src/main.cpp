@@ -3,6 +3,7 @@
 #include <CanEngine/Texture.h>  
 #include <CanEngine/Log.h>
 #include <CanEngine/Transform.h>
+#include <CanEngine/Camera.h>
 
 int main()
 {
@@ -55,8 +56,9 @@ int main()
         imageB.UnLoad();
 
         CanEngine::Transform transform;
+        CanEngine::Camera camera;
 
-        application.Run(textureA,textureB, transform);
+        application.Run(textureA,textureB, transform, camera);
 
     }
 

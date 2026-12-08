@@ -13,7 +13,7 @@ namespace CanEngine
     }
 
 
-    void Engine::Run(std::function<void(float)> onUpdate, Texture& textureA, Texture& textureB, Transform& transform)
+    void Engine::Run(std::function<void(float)> onUpdate, Texture& textureA, Texture& textureB, Transform& transform, Camera& camera)
     {
 
         if (!initialized)
@@ -28,7 +28,34 @@ namespace CanEngine
         glClearColor(1.0f, 1.0f, 1.0f, 1.0f);
 
         Renderer renderer;
-        //Transform transform;
+
+        int framebufferWidth;
+        int framebufferHeight;
+
+        glfwGetFramebufferSize(
+            window.GetNativeWindow(),
+            &framebufferWidth,
+            &framebufferHeight
+        );
+
+        glViewport(0, 0, framebufferWidth, framebufferHeight);
+
+        if (framebufferWidth > 0 && framebufferHeight > 0)
+        {
+            camera.SetAspectRatio(framebufferWidth, framebufferHeight);
+        }
+        
+        window.SetResizeCallback(
+            [&camera](int width, int height)
+            {
+                glViewport(0, 0, width, height);
+
+                if (width > 0 && height > 0)
+                {
+                    camera.SetAspectRatio(width, height);
+                }
+            }
+        );
 
         if (!renderer.Initialize())
         {
@@ -37,8 +64,6 @@ namespace CanEngine
         }
         renderer.SetTexture(0, textureA);
         renderer.SetTexture(1, textureB);
-
-        //transform.SetScale(glm::vec3(2.0f, 1.0f, 1.0f));
 
         while (!window.ShouldClose())
         {
@@ -55,7 +80,7 @@ namespace CanEngine
             onUpdate(deltaTime);}
             
             glClear(GL_COLOR_BUFFER_BIT);
-            renderer.Render(transform.GetModelMatrix());
+            renderer.Render(transform.GetModelMatrix(), camera.GetViewMatrix(), camera.GetProjectionMatrix());
             glfwSwapBuffers(window.GetNativeWindow());
 
         }

@@ -18,7 +18,7 @@ namespace CanEngine
         return true;
    }
 
-   void Application::Run(Texture& textureA, Texture& textureB, Transform& transform)
+   void Application::Run(Texture& textureA, Texture& textureB, Transform& transform, Camera& camera)
    {
         engine.Run(
             [&](float deltaTime)
@@ -49,7 +49,7 @@ namespace CanEngine
 
                 transform.SetRotation(rotation);
             
-            }, textureA, textureB, transform);
+            }, textureA, textureB, transform, camera);
     }
 
     void Application::Shutdown(){

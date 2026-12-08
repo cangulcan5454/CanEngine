@@ -29,7 +29,7 @@ namespace CanEngine{
         return true;
     }
 
-    void Renderer::Render(const glm::mat4& model){
+    void Renderer::Render(const glm::mat4& model, const glm::mat4& view, const glm::mat4& projection){
         if (texture[0] == nullptr || texture[1] == nullptr)
         {
             return;
@@ -37,6 +37,8 @@ namespace CanEngine{
         shader.Use();
         //shader.SetUniform4f("uColor", x, y, z, w);
         shader.SetUniformMat4("uModel", model);
+        shader.SetUniformMat4("uView", view);
+        shader.SetUniformMat4("uProjection", projection);
         texture[0]->Bind(0);
         texture[1]->Bind(1);
 
