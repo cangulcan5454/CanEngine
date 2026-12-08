@@ -60,4 +60,40 @@ namespace CanEngine{
             farPlane
         );
     }
+
+    void Camera::Move(CameraDirection direction, float speed, float deltaTime)
+    {
+        const glm::vec3 worldUp(0.0f, 1.0f, 0.0f);
+
+        glm::vec3 horizontalForward = forward;
+        horizontalForward.y = 0.0f;
+
+        if (glm::length(horizontalForward) > 0.0f)
+        {
+            horizontalForward = glm::normalize(horizontalForward);
+        }
+
+        const glm::vec3 right = glm::normalize(
+            glm::cross(horizontalForward, worldUp)
+        );
+
+        switch (direction)
+        {
+            case CameraDirection::Forward:
+                position += horizontalForward * speed * deltaTime;
+                break;
+
+            case CameraDirection::Backward:
+                position -= horizontalForward * speed * deltaTime;
+                break;
+
+            case CameraDirection::Left:
+                position -= right * speed * deltaTime;
+                break;
+
+            case CameraDirection::Right:
+                position += right * speed * deltaTime;
+                break;
+        }
+    }
 }

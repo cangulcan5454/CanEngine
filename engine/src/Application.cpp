@@ -25,13 +25,25 @@ namespace CanEngine
             {
                 if (engine.IsKeyPressed(GLFW_KEY_W))
                 {
-                    Log::Info("W key is pressed!");
+                    camera.Move(CanEngine::CameraDirection::Forward, 5.0f, deltaTime);
+                }
+                if (engine.IsKeyPressed(GLFW_KEY_S))
+                {
+                    camera.Move(CanEngine::CameraDirection::Backward, 5.0f, deltaTime);
+                }
+                if (engine.IsKeyPressed(GLFW_KEY_A))
+                {
+                    camera.Move(CanEngine::CameraDirection::Left, 5.0f, deltaTime);
+                }
+                if (engine.IsKeyPressed(GLFW_KEY_D))
+                {
+                    camera.Move(CanEngine::CameraDirection::Right, 5.0f, deltaTime);
                 }
 
                 if (engine.IsKeyJustPressed(GLFW_KEY_E))
                 {
                     Log::Info("E key is just pressed!");
-                }
+                } 
 
                 double mouseX;
                 double mouseY;

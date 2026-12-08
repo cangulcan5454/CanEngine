@@ -2,6 +2,14 @@
 #include <glm/glm.hpp>
 
 namespace CanEngine{
+    enum class CameraDirection
+    {
+        Forward,
+        Backward,
+        Left,
+        Right
+    };
+
     class Camera{
         public:
         Camera();
@@ -12,6 +20,7 @@ namespace CanEngine{
         void SetPerspective(const float fov);
         void SetAspectRatio(const int width, const int height);
         glm::mat4 GetProjectionMatrix() const;
+        void Move(CameraDirection direction, float speed, float deltaTime);
         private:
         void UpdateProjectionMatrix();
         glm::vec3 position;
