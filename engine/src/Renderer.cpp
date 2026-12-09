@@ -18,6 +18,7 @@ namespace CanEngine{
         {
             return false;
         }
+        glEnable(GL_DEPTH_TEST);
         vertexArray.SetAttribute(0, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, position));
         vertexArray.SetAttribute(1, 2, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, texCoord));
         if (!shader.Initialize())

@@ -7,7 +7,9 @@ namespace CanEngine{
         Forward,
         Backward,
         Left,
-        Right
+        Right,
+        Up,
+        Down
     };
 
     class Camera{
@@ -21,8 +23,10 @@ namespace CanEngine{
         void SetAspectRatio(const int width, const int height);
         glm::mat4 GetProjectionMatrix() const;
         void Move(CameraDirection direction, float speed, float deltaTime);
+        void Rotate(float yawOffset, float pitchOffset);
         private:
         void UpdateProjectionMatrix();
+        void UpdateCameraDirection();
         glm::vec3 position;
         glm::vec3 forward;
         glm::vec3 up;
@@ -31,5 +35,7 @@ namespace CanEngine{
         float fieldOfView;
         float nearPlane;
         float farPlane;
+        float yaw;
+        float pitch;
     };
 }

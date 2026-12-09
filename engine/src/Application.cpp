@@ -20,24 +20,44 @@ namespace CanEngine
 
    void Application::Run(Texture& textureA, Texture& textureB, Transform& transform, Camera& camera)
    {
+        const float rotationSpeed = 60.0f;
+        const float cameraSpeed = 5.0f;
         engine.Run(
             [&](float deltaTime)
             {
+
                 if (engine.IsKeyPressed(GLFW_KEY_W))
                 {
-                    camera.Move(CanEngine::CameraDirection::Forward, 5.0f, deltaTime);
+                    camera.Move(CanEngine::CameraDirection::Forward, cameraSpeed, deltaTime);
                 }
                 if (engine.IsKeyPressed(GLFW_KEY_S))
                 {
-                    camera.Move(CanEngine::CameraDirection::Backward, 5.0f, deltaTime);
+                    camera.Move(CanEngine::CameraDirection::Backward, cameraSpeed, deltaTime);
                 }
                 if (engine.IsKeyPressed(GLFW_KEY_A))
                 {
-                    camera.Move(CanEngine::CameraDirection::Left, 5.0f, deltaTime);
+                    camera.Move(CanEngine::CameraDirection::Left, cameraSpeed, deltaTime);
                 }
                 if (engine.IsKeyPressed(GLFW_KEY_D))
                 {
-                    camera.Move(CanEngine::CameraDirection::Right, 5.0f, deltaTime);
+                    camera.Move(CanEngine::CameraDirection::Right, cameraSpeed, deltaTime);
+                }
+
+                if (engine.IsKeyPressed(GLFW_KEY_UP))
+                {
+                    camera.Rotate(0.0f, rotationSpeed * deltaTime);
+                }
+                if (engine.IsKeyPressed(GLFW_KEY_DOWN))
+                {
+                    camera.Rotate(0.0f, -rotationSpeed * deltaTime);
+                }
+                if (engine.IsKeyPressed(GLFW_KEY_RIGHT))
+                {
+                    camera.Rotate(rotationSpeed * deltaTime, 0.0f);
+                }
+                if (engine.IsKeyPressed(GLFW_KEY_LEFT))
+                {
+                    camera.Rotate(-rotationSpeed * deltaTime, 0.0f);
                 }
 
                 if (engine.IsKeyJustPressed(GLFW_KEY_E))

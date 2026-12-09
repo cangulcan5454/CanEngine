@@ -10,7 +10,9 @@ namespace CanEngine{
          aspectRatio(1.777f),
          fieldOfView(45.0f),
          nearPlane(0.1f),
-         farPlane(100.0f)
+         farPlane(100.0f),
+         yaw(-90.0f),
+         pitch(0.0f)
     {
         UpdateProjectionMatrix();
     }
@@ -21,6 +23,8 @@ namespace CanEngine{
 
     void Camera::SetForward(const glm::vec3& forward){
         this->forward = glm::normalize(forward);
+        yaw = glm::degrees(atan2(forward.z,forward.x));
+        pitch = glm::degrees(asin(forward.y));
     }
 
     void Camera::SetUp(const glm::vec3& up){
@@ -61,6 +65,13 @@ namespace CanEngine{
         );
     }
 
+    void Camera::UpdateCameraDirection(){
+        forward.x = cos(glm::radians(yaw)) * cos(glm::radians(pitch));
+        forward.y = sin(glm::radians(pitch));
+        forward.z = sin(glm::radians(yaw)) * cos(glm::radians(pitch));
+        forward = glm::normalize(forward);
+    }
+
     void Camera::Move(CameraDirection direction, float speed, float deltaTime)
     {
         const glm::vec3 worldUp(0.0f, 1.0f, 0.0f);
@@ -95,5 +106,12 @@ namespace CanEngine{
                 position += right * speed * deltaTime;
                 break;
         }
+    }
+
+    void Camera::Rotate(float yawOffset, float pitchOffset){
+        yaw += yawOffset;
+        pitch += pitchOffset;
+        pitch = glm::clamp(pitch, -89.0f, 89.0f);
+        UpdateCameraDirection();
     }
 }
