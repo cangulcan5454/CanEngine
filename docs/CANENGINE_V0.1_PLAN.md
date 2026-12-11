@@ -27,7 +27,7 @@ The engine will be developed while learning the required C++ concepts directly t
 - [x] Texture
 - [x] Transform
 - [x] Camera
-- [ ] FPS / Frame Time
+- [x] FPS / Frame Time
 - [x] Demo Scene
 
 ---
@@ -133,7 +133,7 @@ If NO: do not expand the scope.
 - [x] Day 41 — View/Projection
 - [x] Day 42 — Delta-time camera movement
 - [x] Day 43 — Demo scene
-- [ ] Day 44 — FPS / Frame Time
+- [x] Day 44 — FPS / Frame Time
 - [ ] Day 45 — Stabilization and final build
 
 ---

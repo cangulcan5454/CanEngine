@@ -5,6 +5,7 @@
 #include <CanEngine/Texture.h>
 #include <CanEngine/Transform.h>
 #include <CanEngine/Camera.h>
+#include <CanEngine/PerformanceMonitor.h>
 #include <GLM/glm.hpp>
 
 namespace CanEngine
@@ -24,6 +25,7 @@ namespace CanEngine
         bool initialized = false;
         Window window;
         Input input;
+        PerformanceMonitor performanceMonitor;
 
     };
 }

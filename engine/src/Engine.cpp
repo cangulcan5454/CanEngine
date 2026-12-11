@@ -1,6 +1,7 @@
 #include <CanEngine/Engine.h>
 #include <CanEngine/Log.h>
 #include <CanEngine/Renderer.h>
+#include <CanEngine/PerformanceMonitor.h>
 #include <glad/gl.h>
 #include <chrono>
 #include <GLM/ext.hpp>
@@ -82,7 +83,7 @@ namespace CanEngine
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
             renderer.Render(transform.GetModelMatrix(), camera.GetViewMatrix(), camera.GetProjectionMatrix());
             glfwSwapBuffers(window.GetNativeWindow());
-
+            performanceMonitor.Update(deltaTime);
         }
         renderer.Shutdown();
     }
