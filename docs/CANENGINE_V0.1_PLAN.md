@@ -134,7 +134,7 @@ If NO: do not expand the scope.
 - [x] Day 42 — Delta-time camera movement
 - [x] Day 43 — Demo scene
 - [x] Day 44 — FPS / Frame Time
-- [ ] Day 45 — Stabilization and final build
+- [x] Day 45 — Stabilization and final build
 
 ---
 
